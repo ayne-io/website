@@ -5,11 +5,43 @@ import { ContactModal } from './components/ContactModal';
 import { HomePage } from './pages/HomePage';
 import { FleetPage } from './pages/FleetPage';
 
+const SEO_BY_PAGE = {
+  site: {
+    title: 'Ayne — Operate with eyes open',
+    description:
+      'We mirror the physical world into data you can trust. Ayne turns vehicles, kitchens, buildings, and farms into live digital twins backed by evidence.',
+    url: 'https://ayne.io/',
+  },
+  fleet: {
+    title: 'Ayne Fleet — Every car in your fleet, mirrored live',
+    description:
+      'A connected device gives each car a digital twin: location, mileage, battery, fault codes and service status in one place. Built for car-rental fleets.',
+    url: 'https://ayne.io/fleet',
+  },
+} as const;
+
+function setMeta(selector: string, attr: string, value: string) {
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute(attr, value);
+}
+
 export const App: React.FC = () => {
   const [page, setPage] = useState<'site' | 'fleet'>(() =>
     window.location.pathname === '/fleet' || window.location.hash === '#/fleet' ? 'fleet' : 'site',
   );
   const [contactOpen, setContactOpen] = useState(false);
+
+  useEffect(() => {
+    const seo = SEO_BY_PAGE[page];
+    document.title = seo.title;
+    setMeta('meta[name="description"]', 'content', seo.description);
+    setMeta('link[rel="canonical"]', 'href', seo.url);
+    setMeta('meta[property="og:url"]', 'content', seo.url);
+    setMeta('meta[property="og:title"]', 'content', seo.title);
+    setMeta('meta[property="og:description"]', 'content', seo.description);
+    setMeta('meta[name="twitter:title"]', 'content', seo.title);
+    setMeta('meta[name="twitter:description"]', 'content', seo.description);
+  }, [page]);
 
   useEffect(() => {
     const onPopState = () => {

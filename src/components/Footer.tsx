@@ -177,7 +177,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenContact }) => 
             © 2026 Ayne
           </span>
           <span className="t-label" style={{ color: 'var(--dark-text-muted)' }}>
-            [Tagline placeholder]
+            Operate with eyes open.
           </span>
         </div>
       </div>
